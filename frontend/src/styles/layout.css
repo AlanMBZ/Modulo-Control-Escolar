@@ -1,0 +1,17 @@
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.layout-content {
+    flex: 1;
+    padding: 30px;
+    background-color: #d4d7dd;
+}
+
+.page-card {
+    background-color: rgb(191, 191, 196);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
