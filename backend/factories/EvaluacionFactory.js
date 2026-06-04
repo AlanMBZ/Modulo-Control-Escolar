@@ -9,38 +9,38 @@ from "./EspecialFactory.js";
 
 export default class EvaluacionFactory {
 
+    static factories = {
+
+        ORDINARIO:
+            OrdinarioFactory,
+
+        EXTRAORDINARIO:
+            ExtraordinarioFactory,
+
+        ESPECIAL:
+            EspecialFactory
+
+    };
+
     static crearEvaluacion(
         tipo,
         calificacion
     ) {
 
-        switch (tipo) {
+        const factory =
+            this.factories[tipo];
 
-            case "ORDINARIO":
+        if (!factory) {
 
-                return OrdinarioFactory.crear(
-                    calificacion
-                );
-
-            case "EXTRAORDINARIO":
-
-                return ExtraordinarioFactory.crear(
-                    calificacion
-                );
-
-            case "ESPECIAL":
-
-                return EspecialFactory.crear(
-                    calificacion
-                );
-
-            default:
-
-                throw new Error(
-                    "Tipo inválido"
-                );
+            throw new Error(
+                "Tipo inválido"
+            );
 
         }
+
+        return factory.crear(
+            calificacion
+        );
 
     }
 
