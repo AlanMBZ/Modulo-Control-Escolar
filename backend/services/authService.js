@@ -1,3 +1,4 @@
+//backend/services/authService.js
 import jwt from "jsonwebtoken";
 import { getConnection } from "../database/connection.js";
 
@@ -21,13 +22,14 @@ export async function login(
             )
             .query(`
                 SELECT
-                    id,
-                    nombre,
-                    correo,
-                    password_hash,
-                    rol
-                FROM usuarios
-                WHERE correo = @correo
+    id,
+    nombre,
+    correo,
+    password_hash,
+    rol,
+    alumno_id
+FROM usuarios
+WHERE correo = @correo
             `);
 
     const usuario =
@@ -53,17 +55,18 @@ export async function login(
     }
 
     const token =
-        jwt.sign(
-            {
-                id: usuario.id,
-                nombre: usuario.nombre,
-                rol: usuario.rol
-            },
-            SECRET_KEY,
-            {
-                expiresIn: "8h"
-            }
-        );
+    jwt.sign(
+        {
+            id: usuario.id,
+            nombre: usuario.nombre,
+            rol: usuario.rol,
+            alumnoId: usuario.alumno_id
+        },
+        SECRET_KEY,
+        {
+            expiresIn: "8h"
+        }
+    );
 
     return {
 
@@ -73,7 +76,8 @@ export async function login(
             id: usuario.id,
             nombre: usuario.nombre,
             correo: usuario.correo,
-            rol: usuario.rol
+            rol: usuario.rol,
+            alumnoId: usuario.alumno_id
         }
 
     };

@@ -16,6 +16,13 @@ import autoTable from "jspdf-autotable";
 
 export default function Historial() {
 
+    const usuario =
+        JSON.parse(
+            localStorage.getItem(
+                "usuario"
+            )
+        );
+
     const [datos, setDatos] =
         useState([]);
 
@@ -32,18 +39,62 @@ export default function Historial() {
 
     useEffect(() => {
 
-        cargarAlumnos();
+        async function cargarAlumnos() {
+
+            try {
+
+                const resultado =
+                    await obtenerAlumnos();
+
+                setAlumnos(
+                    resultado
+                );
+
+            } catch (error) {
+
+                console.error(
+                    error
+                );
+
+            }
+
+        }
+        if (
+            usuario?.rol === "DOCENTE"
+        ) {
+
+            cargarAlumnos();
+
+        }
+
+        if (
+            usuario?.rol === "ALUMNO"
+        ) {
+
+            cargarHistorialAlumno();
+
+        }
 
     }, []);
 
-    async function cargarAlumnos() {
+
+
+    async function cargarHistorialAlumno() {
 
         try {
 
             const resultado =
-                await obtenerAlumnos();
+                await obtenerHistorialAlumno(
+                    usuario.alumnoId
+                );
 
-            setAlumnos(resultado);
+            setInfoAlumno(
+                resultado.alumno
+            );
+
+            setDatos(
+                resultado.historial
+            );
 
         } catch (error) {
 
@@ -265,58 +316,79 @@ export default function Historial() {
             <h1 className="page-title">
                 Historial Académico
             </h1>
-
-            <div className="filtro-card">
-
-                <h3 className="filtro-title">
-                    Consulta de Historial
-                </h3>
-
-                <div className="filtro-container">
-
-                    <select
-                        className="alumno-select"
-                        value={alumnoSeleccionado}
-                        onChange={(e) =>
-                            setAlumnoSeleccionado(
-                                e.target.value
-                            )
-                        }
-                    >
-
-                        <option value="">
-                            Seleccione un alumno
-                        </option>
-
-                        {alumnos.map(alumno => (
-
-                            <option
-                                key={alumno.id}
-                                value={alumno.id}
-                            >
-                                {alumno.nombre}
-                            </option>
-
-                        ))}
-
-                    </select>
-
-                    <button
-                        className="btn-primary"
-                        onClick={consultarAlumno}
-                    >
-                        Consultar
-                    </button>
+            {
+                usuario?.rol === "ALUMNO" && (
 
                     <button
                         className="btn-success"
                         onClick={generarPDF}
+                        style={{
+                            marginBottom: "20px"
+                        }}
                     >
                         Generar PDF
                     </button>
 
-                </div>
-            </div>
+                )
+            }
+            {
+                usuario?.rol === "DOCENTE" && (
+
+                    <div className="filtro-card">
+
+                        <h3 className="filtro-title">
+                            Consulta de Historial
+                        </h3>
+
+                        <div className="filtro-container">
+
+                            <select
+                                className="alumno-select"
+                                value={alumnoSeleccionado}
+                                onChange={(e) =>
+                                    setAlumnoSeleccionado(
+                                        e.target.value
+                                    )
+                                }
+                            >
+
+                                <option value="">
+                                    Seleccione un alumno
+                                </option>
+
+                                {alumnos.map(alumno => (
+
+                                    <option
+                                        key={alumno.id}
+                                        value={alumno.id}
+                                    >
+                                        {alumno.nombre}
+                                    </option>
+
+                                ))}
+
+                            </select>
+
+                            <button
+                                className="btn-primary"
+                                onClick={consultarAlumno}
+                            >
+                                Consultar
+                            </button>
+
+                            <button
+                                className="btn-success"
+                                onClick={generarPDF}
+                            >
+                                Generar PDF
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                )
+            }
             {
                 infoAlumno && (
 

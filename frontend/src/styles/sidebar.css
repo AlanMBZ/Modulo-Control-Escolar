@@ -67,3 +67,53 @@
     );
 
 }
+
+.sidebar-user {
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 12px 0;
+
+    text-align: center;
+
+}
+
+.sidebar-user strong {
+
+    color: white;
+
+    font-size: 15px;
+
+}
+
+.sidebar-user span {
+
+    color: #cbd5e1;
+
+    font-size: 12px;
+
+    margin-top: 4px;
+
+}
+.sidebar-avatar {
+
+    width: 60px;
+    height: 60px;
+
+    border-radius: 50%;
+
+    background: #334155;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 10px;
+
+    font-size: 24px;
+    font-weight: bold;
+
+    color: white;
+
+}

@@ -50,6 +50,23 @@ export default function Login() {
 
             navigate("/");
 
+            if (
+                resultado.usuario.rol ===
+                "ALUMNO"
+            ) {
+
+                navigate(
+                    "/historial"
+                );
+
+            } else {
+
+                navigate(
+                    "/"
+                );
+
+            }
+
         } catch {
 
             setError(

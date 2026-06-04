@@ -8,6 +8,13 @@ export default function Sidebar() {
     const navigate =
         useNavigate();
 
+    const usuario =
+        JSON.parse(
+            localStorage.getItem(
+                "usuario"
+            )
+        );
+
     function cerrarSesion() {
 
         localStorage.removeItem(
@@ -29,6 +36,24 @@ export default function Sidebar() {
             <h2>
                 Control Escolar
             </h2>
+            <div className="sidebar-avatar">
+
+                {usuario?.nombre
+                    ?.charAt(0)
+                    ?.toUpperCase()}
+
+            </div>
+            <div className="sidebar-user">
+
+                <strong>
+                    {usuario?.nombre}
+                </strong>
+
+                <span>
+                    {usuario?.rol}
+                </span>
+
+            </div>
 
             <hr />
 
@@ -36,17 +61,23 @@ export default function Sidebar() {
 
                 <ul>
 
-                    <li>
-                        <Link to="/">
-                            Dashboard
-                        </Link>
-                    </li>
+                    {
+                        usuario?.rol === "DOCENTE" && (
+                            <>
+                                <li>
+                                    <Link to="/">
+                                        Dashboard
+                                    </Link>
+                                </li>
 
-                    <li>
-                        <Link to="/captura">
-                            Captura
-                        </Link>
-                    </li>
+                                <li>
+                                    <Link to="/captura">
+                                        Captura
+                                    </Link>
+                                </li>
+                            </>
+                        )
+                    }
 
                     <li>
                         <Link to="/historial">
